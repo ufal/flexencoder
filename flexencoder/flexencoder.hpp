@@ -308,6 +308,8 @@ private:
         std::string xpath;
         std::string type;
         bool multivalue{false};
+        /** Pando only (`<item pando_multisep="-"/>`): the separator of the values in the XML; also makes the attribute multivalue. */
+        std::string multisep;
         /** Optional: XML attribute name on the token node. From `<item value="..."/>`. Empty = same as `key`. */
         std::string xml_attr;
         /**

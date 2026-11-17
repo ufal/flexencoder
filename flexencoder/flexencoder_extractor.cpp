@@ -636,7 +636,7 @@ FlexExtractor::FlexExtractor(const FlexConfig& cfg) : cfg_(cfg) {
         if (pa.multivalue) {
             cfg_.pando_jsonl2_multivalue.push_back(pa.key);
             if (cfg_.pando_multivalue_separators.find(pa.key) == cfg_.pando_multivalue_separators.end()) {
-                cfg_.pando_multivalue_separators[pa.key] = ",";
+                cfg_.pando_multivalue_separators[pa.key] = pa.multisep.empty() ? "," : pa.multisep;
             }
         }
     }
@@ -871,6 +871,12 @@ void FlexExtractor::load_pattributes() {
             pa.kv_pipe = parse_truthy(item.attribute("kv_pipe").value());
         }
         if (!pa.fieldtype.empty() && fieldtype_implies_multivalue(pa.fieldtype)) pa.multivalue = true;
+        // pando_multisep="-": the values of this token attribute are a set separated by "-" (etags="arabism-gallicism");
+        // only the Pando output reads it (tt-cwb-encode and the CWB output ignore it)
+        if (item.attribute("pando_multisep")) {
+            pa.multisep = std::string(item.attribute("pando_multisep").value());
+            if (!pa.multisep.empty()) pa.multivalue = true;
+        }
         pattrs_.push_back(std::move(pa));
     }
 
