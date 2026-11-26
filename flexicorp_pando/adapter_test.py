@@ -20,6 +20,7 @@ def req(h,m,p,q=None,b=None):
     t=ctypes.string_at(r).decode(); lib.flexicorp_pando_free(r); return st.value,json.loads(t)
 check(lib.flexicorp_pando_api_version()>=6,"api 6 (query_in)")
 bj=json.loads(lib.flexicorp_pando_build_json()); print("build", bj["build_string"])
+check(bj.get("adapter_api_version")==lib.flexicorp_pando_api_version(),"build_json adapter_api_version = api_version()")
 h=lib.flexicorp_pando_open(None,corpus.encode(),0); check(h,"open")
 st,hh=req(h,"GET","/health"); check(st==200 and hh.get("embedded_in")=="flexicorp_pando","health")
 st,r=req(h,"POST","/query",b={"query":'[upos="NOUN"]',"limit":3,"total":"async"}); check(st==200,"query")

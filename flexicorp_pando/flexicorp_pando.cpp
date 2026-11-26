@@ -543,7 +543,8 @@ const char* flexicorp_pando_build_json(void) {
         for (size_t i = 0; i < feats.size(); ++i) f += std::string(i ? ", " : "") + "\"" + feats[i] + "\"";
         f += "]";
         return "{" + pando::build_json_fields() + ", \"build_string\": " + pando::jstr(pando::build_string())
-               + ", \"adapter_api_version\": 3, \"adapter\": {\"version\": " + pando::jstr(FLEXICORP_PANDO_VERSION)
+               + ", \"adapter_api_version\": " + std::to_string(flexicorp_pando_api_version())
+               + ", \"adapter\": {\"version\": " + pando::jstr(FLEXICORP_PANDO_VERSION)
                + ", \"build\": " + pando::jstr(FLEXICORP_PANDO_DESCRIBE) + ", \"commit\": "
                + pando::jstr(FLEXICORP_PANDO_COMMIT) + "}, \"features\": " + f + "}";
     }();
