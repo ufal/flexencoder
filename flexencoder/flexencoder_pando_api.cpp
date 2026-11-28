@@ -103,6 +103,7 @@ void PandoApiWriter::begin_corpus(const FlexConfig& cfg) {
 
     builder_ = std::make_unique<pando::PandoIndexBuilder>(output_dir_);
     builder_->set_default_within("text");
+    builder_->set_allow_ambiguous_names(cfg_snapshot_.pando_allow_ambiguous_names);
     // the settings' multivalue attributes (values written '|'-joined below, whatever multisep they use)
     for (const auto& f : multivalue_fields_) builder_->declare_multivalue(f);
     for (const auto& s : cfg_snapshot_.pando_jsonl2_nested) builder_->declare_nested(s);

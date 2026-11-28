@@ -58,6 +58,9 @@ struct FlexConfig {
     std::vector<std::string> pando_jsonl2_nested;        // struct types
     std::vector<std::string> pando_jsonl2_overlapping;   // struct types
     std::vector<std::string> pando_jsonl2_zerowidth;      // struct types
+    /** --allow-ambiguous-names: build the Pando index even when a token attribute is named like a region
+     *  attribute (cw_feats beside a structure cw); pando refuses such names otherwise. */
+    bool pando_allow_ambiguous_names = false;
     /** Relation layers (name → declaration as in Pando's corpus.info: "pointer,label=rel,scope=doc",
      *  "equivalence,attr=coref"); a pointer layer's edges come as FlexRelation events. */
     std::map<std::string, std::string> pando_relations;

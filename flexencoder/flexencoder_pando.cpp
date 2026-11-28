@@ -164,6 +164,7 @@ void PandoEventsWriter::begin_corpus(const FlexConfig& cfg) {
         // C++ API writer); pando-index has no --kv-pipe option (it would be read as
         // the input path: "Cannot open --kv-pipe").
         std::string cmd = shell_single_quote(pando_exe_) + " --format jsonl";
+        if (cfg.pando_allow_ambiguous_names) cmd += " --allow-ambiguous-names";
         cmd += " - " + shell_single_quote(index_output_dir_);
         pipe_ = popen(cmd.c_str(), "w");
         if (!pipe_) {

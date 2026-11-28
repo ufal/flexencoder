@@ -144,6 +144,8 @@ static void print_usage(const char* argv0) {
         << "(default: project_root/xidx)\n"
         << "  --output-pando-events PATH   Also write Pando JSONL events to PATH "
         << "(e.g. /tmp/pando-events.jsonl; use when not linking Pando API)\n"
+        << "  --allow-ambiguous-names   Pando: build even when a token attribute is named like a region\n"
+        << "                  attribute (cw_feats beside a structure cw); refused by default\n"
         << "  --dry-run   Scan TEITOK XML (sample) and print JSON settings-check report on stdout\n"
         << "  --dry-run-output PATH   Same scan; write report to PATH (use \"-\" for stdout)\n"
         << "  --dry-run-max-docs N   Max XML files/docs to scan for dry-run (default 20)\n"
@@ -212,6 +214,8 @@ int main(int argc, char** argv) {
         } else if (arg == "--output-pando-events" && i + 1 < argc) {
             output_pando_events = argv[++i];
             pando_events_explicit = true;
+        } else if (arg == "--allow-ambiguous-names") {
+            cfg.pando_allow_ambiguous_names = true;
         } else if (arg == "--dry-run") {
             cfg.dry_run = true;
         } else if (arg == "--dry-run-output" && i + 1 < argc) {
