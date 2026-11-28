@@ -653,6 +653,19 @@ FlexExtractor::FlexExtractor(const FlexConfig& cfg) : cfg_(cfg) {
         }
     }
 
+    // Numeric fields: token keys, and region attributes under the name Pando gives them
+    // (sentence-like regions are struct "s" in the Pando output, other regions their key)
+    cfg_.pando_jsonl2_numeric.clear();
+    for (const auto& pa : pattrs_)
+        if (pa.numeric) cfg_.pando_jsonl2_numeric.push_back(pa.key);
+    for (const auto& sa : sattrs_) {
+        if (sa.key.empty()) continue;
+        const bool sentence_like = sa.level == "s" || sa.level == "seg";
+        for (const auto& ai : sa.attrs)
+            if (ai.numeric && !ai.key.empty())
+                cfg_.pando_jsonl2_numeric.push_back((sentence_like ? std::string("s") : sa.key) + "_" + ai.key);
+    }
+
     // Region nesting/overlap/zero-width mode declarations.
     for (const auto& sa : sattrs_) {
         if (sa.nested_) cfg_.pando_jsonl2_nested.push_back(sa.key);
@@ -680,6 +693,7 @@ FlexExtractor::FlexExtractor(const FlexConfig& cfg) : cfg_(cfg) {
     };
     order_pando_positional_columns(&cfg_.pando_jsonl2_positional);
     dedup_sort(cfg_.pando_jsonl2_multivalue);
+    dedup_sort(cfg_.pando_jsonl2_numeric);
     dedup_sort(cfg_.pando_jsonl2_nested);
     dedup_sort(cfg_.pando_jsonl2_overlapping);
     dedup_sort(cfg_.pando_jsonl2_zerowidth);
@@ -866,6 +880,7 @@ void FlexExtractor::load_pattributes() {
         if (item.attribute("fieldtype")) {
             pa.fieldtype = trim(std::string(item.attribute("fieldtype").value()));
         }
+        if (item.attribute("numeric")) pa.numeric = parse_truthy(item.attribute("numeric").value());
         if (item.attribute("kv_pipe")) {
             pa.has_kv_pipe_attr = true;
             pa.kv_pipe = parse_truthy(item.attribute("kv_pipe").value());
@@ -958,6 +973,7 @@ void FlexExtractor::load_sattributes() {
                             attr_multivalue("mval") ||
                             attr_multivalue("multi") ||
                             attr_multivalue("mvals");
+            if (sub.attribute("numeric")) ai.numeric = parse_truthy(sub.attribute("numeric").value());
             if (sub.attribute("type")) ai.value_type = sub.attribute("type").value();
             if (sub.attribute("values")) ai.values_mode = sub.attribute("values").value();
             if (sub.attribute("multisep")) ai.multisep = sub.attribute("multisep").value();

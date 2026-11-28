@@ -243,6 +243,15 @@ void PandoEventsWriter::write_header_line() {
         O() << ']';
     }
 
+    if (!cfg_snapshot_.pando_jsonl2_numeric.empty()) {
+        O() << ",\"numeric\":[";
+        for (size_t i = 0; i < cfg_snapshot_.pando_jsonl2_numeric.size(); ++i) {
+            if (i) O() << ',';
+            write_json_string(cfg_snapshot_.pando_jsonl2_numeric[i]);
+        }
+        O() << ']';
+    }
+
     if (!cfg_snapshot_.pando_jsonl2_kv_pipe.empty()) {
         O() << ",\"kv_pipe\":[";
         for (size_t i = 0; i < cfg_snapshot_.pando_jsonl2_kv_pipe.size(); ++i) {

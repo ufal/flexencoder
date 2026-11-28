@@ -106,6 +106,9 @@ void PandoApiWriter::begin_corpus(const FlexConfig& cfg) {
     builder_->set_allow_ambiguous_names(cfg_snapshot_.pando_allow_ambiguous_names);
     // the settings' multivalue attributes (values written '|'-joined below, whatever multisep they use)
     for (const auto& f : multivalue_fields_) builder_->declare_multivalue(f);
+    // feature bundles (col/Key) and numeric fields, as the JSONL header declares them
+    for (const auto& f : cfg_snapshot_.pando_jsonl2_kv_pipe) builder_->declare_kv_pipe(f);
+    for (const auto& f : cfg_snapshot_.pando_jsonl2_numeric) builder_->declare_numeric(f);
     for (const auto& s : cfg_snapshot_.pando_jsonl2_nested) builder_->declare_nested(s);
     for (const auto& s : cfg_snapshot_.pando_jsonl2_overlapping) builder_->declare_overlapping(s);
     for (const auto& s : cfg_snapshot_.pando_jsonl2_zerowidth) builder_->declare_zerowidth(s);

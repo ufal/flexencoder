@@ -73,6 +73,9 @@ struct FlexConfig {
      * Independent of on-disk split indexes; see `pando_index_kv_pipe`.
      */
     std::vector<std::string> pando_jsonl2_kv_pipe;
+    /** Numeric fields (`numeric="1"` on a pattributes item or an sattributes sub-item): token keys, and
+     *  region attributes as Pando names them (`s_<attr>` for sentence-like regions, else `<struct>_<attr>`). */
+    std::vector<std::string> pando_jsonl2_numeric;
 
     /**
      * Pass `--kv-pipe` to `pando-index` only to materialize per-key split index files for kv_pipe columns.
@@ -323,6 +326,8 @@ private:
         /** Legacy: `<item kv_pipe="..."/>` — see apply_pando_kv_pipe_settings(). */
         bool has_kv_pipe_attr{false};
         bool kv_pipe{false};
+        /** `<item numeric="1"/>`: Pando compares < <= > >= as numbers when both sides are numbers. */
+        bool numeric{false};
     };
     struct SAttrItem {
         std::string key;
@@ -330,6 +335,8 @@ private:
         std::string external; // XPath on context node yielding "file#id" or "#id" for lookup
         std::string exfile; // Optional default external XML file when external yields only "id" or "#id"
         bool multivalue{false};
+        /** `numeric="1"`: Pando compares < <= > >= as numbers when both sides are numbers. */
+        bool numeric{false};
         /** Sub-item @type: "form" → use calc_form (inherit chain) on the region element. */
         std::string value_type;
         /** @values: "multi" → concatenate multiple XPath matches (tt-cwb-encode). */

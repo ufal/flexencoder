@@ -402,6 +402,7 @@ void FlexdecodeJsonlWriter::write_header_line() {
         }
         out_ << ']';
     }
+    if (!cfg_.pando_jsonl2_numeric.empty()) write_array("numeric", cfg_.pando_jsonl2_numeric);
     if (!cfg_.pando_jsonl2_kv_pipe.empty()) {
         out_ << ",\"kv_pipe\":[";
         for (std::size_t i = 0; i < cfg_.pando_jsonl2_kv_pipe.size(); ++i) {
