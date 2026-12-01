@@ -1816,10 +1816,13 @@ void FlexExtractor::treat_file(
 
             int off = el.offset_debug();
             if (off > 0) xml_start = static_cast<std::uint64_t>(off - 1);
-            pugi::xml_node next = el.select_node(("./following::" + sa.level).c_str()).node();
-            if (next) {
-                int no = next.offset_debug();
-                if (no > 0) xml_end = static_cast<std::uint64_t>(no - 1);
+            // Token containers are complete XML fragments, not milestones.
+            if (!use_tok_span) {
+                pugi::xml_node next = el.select_node(("./following::" + sa.level).c_str()).node();
+                if (next) {
+                    int no = next.offset_debug();
+                    if (no > 0) xml_end = static_cast<std::uint64_t>(no - 1);
+                }
             }
             if (xml_end <= xml_start && off > 0) xml_end = element_end(el, xml_start);
 
